@@ -127,6 +127,92 @@ def main():
     patch('app/src/main/java/com/androidharness/app/data/env/ShellTierRouter.kt',
           'install the Linux environment in Settings \u2192 Terminal for bash/git/python/node here',
           'call pkg_install to auto-install the Linux environment for bash/git/python/node here')
+    # --- Terminal 159 fix: pick linker by supported ABIs, not mere existence ---
+    patch('app/src/main/java/com/androidharness/app/data/env/LinuxEnvironment.kt',
+          '        Build.VERSION.SDK_INT < Build.VERSION_CODES.Q -> null\n        File("/system/bin/linker64").exists() -> "/system/bin/linker64"\n',
+          '        Build.VERSION.SDK_INT < Build.VERSION_CODES.Q -> null\n        Build.SUPPORTED_64_BIT_ABIS.isEmpty() && File("/system/bin/linker").exists() -> "/system/bin/linker"\n        File("/system/bin/linker64").exists() -> "/system/bin/linker64"\n')
+    patch('app/src/main/java/com/androidharness/app/terminal/InteractiveTerminalManager.kt',
+          '        val dir = cwd.takeIf { it.isDirectory } ?: linuxEnv.shellFallbackRoot',
+          '        val dir = (cwd.takeIf { it.isDirectory } ?: linuxEnv.shellFallbackRoot).apply { mkdirs() }')
+    # --- Unlimited live local servers: probe many more dev ports ---
+    patch('app/src/main/java/com/androidharness/app/core/LocalPortProbe.kt',
+          '    val COMMON_PORTS = listOf(3000, 5173, 8000, 8080, 4321, 8081, 5000, 8888, 4200, 9000)',
+          '    val COMMON_PORTS = listOf(80, 443, 1234, 1313, 2020, 3000, 3001, 3002, 3333, 4000, 4173, 4200, 4321, 4444, 5000, 5173, 5174, 5500, 5555, 6006, 7000, 7070, 7777, 8000, 8001, 8002, 8080, 8081, 8082, 8083, 8443, 8787, 8888, 9000, 9001, 9090, 9999, 10000)')
+    # --- Parallel subagents: raise cap 2 -> 16 ---
+    patch('app/src/main/java/com/androidharness/app/agent/SubagentRuns.kt',
+          '    parallelism: Int = 2,',
+          '    parallelism: Int = 16,')
+    # --- Setting: ask multiple-choice until main task complete ---
+    patch('app/src/main/java/com/androidharness/app/data/SettingsRepository.kt',
+          '    val autoContinueQuestions: Boolean = true,\n',
+          '    val autoContinueQuestions: Boolean = true,\n    /** Agent must ask a multiple-choice question before ending a turn while the main task is incomplete. */\n    val askMultipleChoiceUntilComplete: Boolean = false,\n')
+    patch('app/src/main/java/com/androidharness/app/data/SettingsRepository.kt',
+          '        val AUTO_CONTINUE_QUESTIONS = booleanPreferencesKey("auto_continue_questions")\n',
+          '        val AUTO_CONTINUE_QUESTIONS = booleanPreferencesKey("auto_continue_questions")\n        val ASK_MC_UNTIL_COMPLETE = booleanPreferencesKey("ask_mc_until_complete")\n')
+    patch('app/src/main/java/com/androidharness/app/data/SettingsRepository.kt',
+          '            autoContinueQuestions = prefs[Keys.AUTO_CONTINUE_QUESTIONS] ?: true,\n',
+          '            autoContinueQuestions = prefs[Keys.AUTO_CONTINUE_QUESTIONS] ?: true,\n            askMultipleChoiceUntilComplete = prefs[Keys.ASK_MC_UNTIL_COMPLETE] ?: false,\n')
+    patch('app/src/main/java/com/androidharness/app/data/SettingsRepository.kt',
+          '            p[Keys.AUTO_CONTINUE_QUESTIONS] = s.autoContinueQuestions\n',
+          '            p[Keys.AUTO_CONTINUE_QUESTIONS] = s.autoContinueQuestions\n            p[Keys.ASK_MC_UNTIL_COMPLETE] = s.askMultipleChoiceUntilComplete\n')
+    patch('app/src/main/java/com/androidharness/app/data/SettingsRepository.kt',
+          """    suspend fun setAutoContinueQuestions(enabled: Boolean) {
+        context.settingsStore.edit { it[Keys.AUTO_CONTINUE_QUESTIONS] = enabled }
+    }
+""",
+          """    suspend fun setAutoContinueQuestions(enabled: Boolean) {
+        context.settingsStore.edit { it[Keys.AUTO_CONTINUE_QUESTIONS] = enabled }
+    }
+
+    suspend fun setAskMultipleChoiceUntilComplete(enabled: Boolean) {
+        context.settingsStore.edit { it[Keys.ASK_MC_UNTIL_COMPLETE] = enabled }
+    }
+""")
+    patch('app/src/main/res/values/agent_controls_strings.xml',
+          '    <string name="auto_continue_desc">When enabled, agent questions automatically continue with the recommended option after 5 minutes without an answer. When disabled, current and future questions wait for your response.</string>\n',
+          '    <string name="auto_continue_desc">When enabled, agent questions automatically continue with the recommended option after 5 minutes without an answer. When disabled, current and future questions wait for your response.</string>\n    <string name="ask_mc_title">Ask multiple-choice until done</string>\n    <string name="ask_mc_desc">The agent asks you a multiple-choice question about the next step before ending its turn, and keeps asking until the main task is complete.</string>\n')
+    patch('app/src/main/java/com/androidharness/app/ui/settings/AgentBehaviorSection.kt',
+          '    onAutoContinueQuestions: (Boolean) -> Unit = {},\n',
+          '    onAutoContinueQuestions: (Boolean) -> Unit = {},\n    onAskMultipleChoiceUntilComplete: (Boolean) -> Unit = {},\n')
+    patch('app/src/main/java/com/androidharness/app/ui/settings/AgentBehaviorSection.kt',
+          """                    Switch(checked = settings.autoContinueQuestions, onCheckedChange = null)
+                }
+            }
+        }
+        BehaviorGroup(stringResource(R.string.as_group), Icons.Rounded.Tune) {""",
+          """                    Switch(checked = settings.autoContinueQuestions, onCheckedChange = null)
+                }
+            }
+            SettingsAnchor(R.string.ask_mc_title) {
+                Row(
+                    Modifier.fillMaxWidth().clickable(role = Role.Switch) { onAskMultipleChoiceUntilComplete(!settings.askMultipleChoiceUntilComplete) }.padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(stringResource(R.string.ask_mc_title), style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.ask_mc_desc), style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(checked = settings.askMultipleChoiceUntilComplete, onCheckedChange = null)
+                }
+            }
+        }
+        BehaviorGroup(stringResource(R.string.as_group), Icons.Rounded.Tune) {""")
+    patch('app/src/main/java/com/androidharness/app/ui/settings/SettingsScreen.kt',
+          '        onAutoContinueQuestions = { scope.launch { container.settings.setAutoContinueQuestions(it) } },\n',
+          '        onAutoContinueQuestions = { scope.launch { container.settings.setAutoContinueQuestions(it) } },\n        onAskMultipleChoiceUntilComplete = { scope.launch { container.settings.setAskMultipleChoiceUntilComplete(it) } },\n')
+    patch('app/src/main/java/com/androidharness/app/ui/settings/AgentSettingsCatalog.kt',
+          '            sensitive = true, read = { it.autoContinueQuestions.toString() }, write = { r, v -> r.setAutoContinueQuestions(bool(v)) }),\n',
+          """            sensitive = true, read = { it.autoContinueQuestions.toString() }, write = { r, v -> r.setAutoContinueQuestions(bool(v)) }),
+        AgentSetting("ask_mc_until_complete", R.string.ask_mc_title, SettingsPage.AGENT, SettingKind.Toggle,
+            "When on, the agent asks a multiple-choice question before ending a turn while the main task is incomplete, and keeps asking until it is complete.",
+            R.string.ask_mc_title, "multiple choice ask question until complete task nonstop next step",
+            sensitive = true, read = { it.askMultipleChoiceUntilComplete.toString() }, write = { r, v -> r.setAskMultipleChoiceUntilComplete(bool(v)) }),
+""")
+    patch('app/src/main/java/com/androidharness/app/agent/AgentEngine.kt',
+          '${if (appSettings.autoContinueQuestions) " If nobody answers within 5 minutes the app continues with that option for the user, so never recommend one that deletes data, spends money or cannot be undone." else ""}',
+          '${if (appSettings.autoContinueQuestions) " If nobody answers within 5 minutes the app continues with that option for the user, so never recommend one that deletes data, spends money or cannot be undone." else ""}${if (appSettings.askMultipleChoiceUntilComplete) " ALWAYS ASK MULTIPLE-CHOICE UNTIL DONE: before ending your turn, if the main task is not fully complete, you MUST call ask_user with 2-4 concrete options for the next step (recommended first) and wait for the answer. Keep asking turn after turn and never stop while the main task is unfinished; only finish without asking when the main task is completely done." else ""}')
     print('ALL PATCHES APPLIED')
 
 
