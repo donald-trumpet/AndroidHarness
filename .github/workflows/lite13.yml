@@ -24,6 +24,8 @@ jobs:
         run: |
           "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --install 'ndk;27.2.12479018'
           sudo apt-get update && sudo apt-get install -y glslc
+      - name: Apply 4.1 all-in-one patches (version, no IP detection, embedded terminal)
+        run: python3 scripts/noip.py
       - name: Run lite13
         run: python3 scripts/lite13.py "$(cat lite13-mode.txt 2>/dev/null || echo recon)"
       - name: Commit report back to the branch
