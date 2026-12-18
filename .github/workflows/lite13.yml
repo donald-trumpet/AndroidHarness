@@ -27,8 +27,12 @@ jobs:
       - name: Apply 4.1 all-in-one patches (version, no IP detection, embedded terminal)
         run: python3 scripts/noip.py
       - name: Run lite13
-        run: python3 scripts/lite13.py "$(cat lite13-mode.txt 2>/dev/null || echo recon)"
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 scripts/lite13.py "$(cat lite13-mode.txt 2>/dev/null || echo recon)" 2>&1 | tee lite13-report.txt
       - name: Commit report back to the branch
+        if: always()
         run: |
           git config user.name lite13-bot
           git config user.email lite13-bot@local
