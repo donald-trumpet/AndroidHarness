@@ -183,7 +183,7 @@ fun FeatherBrowserSheet(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = if (tab.isLoading) "â¦ ${tab.title}" else tab.title,
+                                text = if (tab.isLoading) "Ã¢ÂÂ¦ ${tab.title}" else tab.title,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 style = MaterialTheme.typography.labelMedium,
@@ -191,7 +191,7 @@ fun FeatherBrowserSheet(
                             )
                             Spacer(Modifier.width(6.dp))
                             Text(
-                                "Ã",
+                                "ÃÂ",
                                 modifier = Modifier.clickable { browser.closeTab(tab.id) },
                                 style = MaterialTheme.typography.titleMedium
                             )
@@ -385,7 +385,7 @@ object BatchScraper {
 
             val title = Regex(
                 "<title[^>]*>(.*?)</title>",
-                kotlin.text.RegexOption.IGNORE_CASE or kotlin.text.RegexOption.DOT_MATCHES_ALL
+                RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL
             ).find(body)?.groupValues?.getOrNull(1)
                 ?.replace(Regex("\\s+"), " ")
                 ?.trim()
