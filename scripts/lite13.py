@@ -267,7 +267,7 @@ def build():
     print("=== ERROR LINES ===")
     for line in full_output.splitlines():
         low = line.lower()
-        if "error" in low or "unresolved" in low or "cannot" in low:
+        if "error" in low or "unresolved" in low or "cannot" in low or line.startswith("e: ") or "e: file" in low or "expecting" in low or "expected" in low:
             print(line)
     print("=== BUILD EXIT CODE:", proc.returncode, "===")
     print("=== LAST 20 LINES ===")
