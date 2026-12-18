@@ -27,6 +27,8 @@ import java.io.BufferedWriter
 import java.io.File
 import java.io.FileWriter
 import java.net.HttpURLConnection
+import java.net.InetSocketAddress
+import java.net.Proxy
 import java.net.URL
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicInteger
@@ -232,6 +234,9 @@ fun FeatherBrowserSheet(
  * - Each response is capped at 512 KB.
  * - Only title + a short text snippet is written to JSONL.
  * - The full HTML is never stored in a list.
+ * - Optional proxy rotation: pass ProxySpec list (or loadProxies(file)) and
+ *   each request takes the next entry round-robin, so egress IP is the proxy.
+ *   The app cannot fabricate an IP; only the proxy/VPN endpoint changes it.
  */
 object BatchScraper {
 
@@ -249,18 +254,20 @@ object BatchScraper {
         concurrency: Int = 4,
         delayMs: Long = 250L,
         maxBytes: Int = 512 * 1024,
-        snippetChars: Int = 2_000
+        snippetChars: Int = 2_000,
+        proxies: List<ProxySpec> = emptyList()
     ): Int = coroutineScope {
         val gate = Semaphore(concurrency)
         val done = AtomicInteger(0)
         val writer = BufferedWriter(FileWriter(outFile, false))
+        val rotator = ProxyRotator(proxies)
 
         try {
             urls.map { url ->
                 async(Dispatchers.IO) {
                     gate.withPermit {
                         if (delayMs > 0) delay(delayMs)
-                        val item = fetchOne(url, maxBytes, snippetChars)
+                        val item = fetchOne(url, maxBytes, snippetChars, rotator.next())
                         synchronized(writer) {
                             writer.write(JSONObject().apply {
                                 put("url", item.url)
@@ -282,10 +289,73 @@ object BatchScraper {
         done.get()
     }
 
-    private fun fetchOne(url: String, maxBytes: Int, snippetChars: Int): Item {
+
+    /** One egress proxy. An app cannot invent an IP: a proxy or VPN is what changes it. */
+    data class ProxySpec(
+        val host: String,
+        val port: Int,
+        val user: String? = null,
+        val pass: String? = null,
+        val socks: Boolean = false,
+    ) {
+        fun toProxy(): Proxy =
+            Proxy(if (socks) Proxy.Type.SOCKS else Proxy.Type.HTTP,
+                InetSocketAddress.createUnresolved(host, port))
+
+        override fun toString(): String {
+            val creds = if (user != null) user + ":" + (pass ?: "") + "@" else ""
+            return (if (socks) "socks5://" else "http://") + creds + host + ":" + port
+        }
+    }
+
+    /** Round-robin over the supplied proxies; an empty list means a direct connection. */
+    private class ProxyRotator(private val proxies: List<ProxySpec>) {
+        private val next = java.util.concurrent.atomic.AtomicInteger(0)
+        fun next(): ProxySpec? {
+            if (proxies.isEmpty()) return null
+            return proxies[next.getAndIncrement() % proxies.size]
+        }
+    }
+
+    /** Parses one proxy per line: host:port | http://u:p@host:port | socks5://host:port */
+    fun parseProxies(text: String): List<ProxySpec> {
+        val out = ArrayList<ProxySpec>()
+        for (rawLine in text.lineSequence()) {
+            val line = rawLine.trim()
+            if (line.isEmpty() || line.startsWith("#")) continue
+            val socks = line.startsWith("socks5://") || line.startsWith("socks://")
+            val http = line.startsWith("http://") || line.startsWith("https://")
+            val raw = if (socks || http) line.substringAfter("://") else line
+            val at = raw.lastIndexOf('@')
+            val creds = if (at >= 0) raw.substring(0, at) else null
+            val hostPort = if (at >= 0) raw.substring(at + 1) else raw
+            val pair = hostPort.lastIndexOf(':')
+            if (pair <= 0 || pair == hostPort.length - 1) continue
+            val port = hostPort.substring(pair + 1).toIntOrNull() ?: continue
+            val user = creds?.substringBefore(':')
+            val pass = creds?.substringAfter(':', "") ?: ""
+            out.add(ProxySpec(host, port, user, pass, socks))
+        }
+        return out.distinctBy { it.toString() }
+    }
+
+    /** Read proxies.txt from app storage (one proxy per line). */
+    fun loadProxies(file: File): List<ProxySpec> =
+        if (file.exists()) parseProxies(file.readText()) else emptyList()
+
+    private fun fetchOne(
+        url: String,
+        maxBytes: Int,
+        snippetChars: Int,
+        proxy: ProxySpec? = null
+    ): Item {
         var conn: HttpURLConnection? = null
         return try {
-            conn = (URL(url).openConnection() as HttpURLConnection).apply {
+            conn = if (proxy != null) {
+                (URL(url).openConnection(proxy.toProxy()) as HttpURLConnection)
+            } else {
+                (URL(url).openConnection() as HttpURLConnection)
+            }.apply {
                 connectTimeout = 15_000
                 readTimeout = 20_000
                 instanceFollowRedirects = true
