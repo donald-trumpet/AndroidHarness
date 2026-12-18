@@ -14,8 +14,7 @@
 Reductions applied.
 === ERROR LINES ===
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
-e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/browser/HarnessFeatherLite.kt:337:31 Unresolved reference 'host'.
-e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/browser/HarnessFeatherLite.kt:388:41 Unresolved reference 'or'.
+e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/browser/HarnessFeatherLite.kt:388:53 Unresolved reference 'or'.
 e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/browser/HarnessFeatherLite.kt:389:27 Unresolved reference 'groupValues'.
    > Compilation error. See log for more details
 Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Compilation error. See log for more details
@@ -38,7 +37,7 @@ Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Compilat
 	... 2 more
 
 
-BUILD FAILED in 2m 54s
+BUILD FAILED in 2m 59s
 42 actionable tasks: 42 executed
 Configuration cache entry stored.
 NO APK FOUND
