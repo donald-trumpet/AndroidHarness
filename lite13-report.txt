@@ -14,6 +14,9 @@
 Reductions applied.
 === ERROR LINES ===
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/browser/HarnessFeatherLite.kt:387:17 Argument type mismatch: actual type is 'String', but 'Pattern' was expected.
+e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/browser/HarnessFeatherLite.kt:388:17 Too many arguments for 'constructor(nativePattern: Pattern): Regex'.
+e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/browser/HarnessFeatherLite.kt:388:42 Too many arguments for 'constructor(nativePattern: Pattern): Regex'.
    > Compilation error. See log for more details
 Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Compilation error. See log for more details
 === BUILD EXIT CODE: 1 ===
@@ -35,7 +38,7 @@ Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Compilat
 	... 2 more
 
 
-BUILD FAILED in 2m 50s
+BUILD FAILED in 2m 55s
 42 actionable tasks: 42 executed
 Configuration cache entry stored.
 NO APK FOUND
