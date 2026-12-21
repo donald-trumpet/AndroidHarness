@@ -72,7 +72,10 @@ class SearchSourceBudgetTest {
         assertEquals(0, researchReadMinimum(com.androidharness.app.data.SearchDepth.INSTANT))
         assertEquals(2, researchReadMinimum(com.androidharness.app.data.SearchDepth.DEEP))
         assertEquals(5, researchReadMinimum(com.androidharness.app.data.SearchDepth.DEEP_RESEARCH))
-        assertEquals(8, researchReadMinimum(com.androidharness.app.data.SearchDepth.MAX_RESEARCH))
+        assertEquals(100, researchReadMinimum(com.androidharness.app.data.SearchDepth.MAX_RESEARCH))
+        assertEquals(1000, researchReadMinimum(com.androidharness.app.data.SearchDepth.MEGA_RESEARCH))
+        assertEquals(100, researchReadLimit(com.androidharness.app.data.SearchDepth.MAX_RESEARCH))
+        assertEquals(1000, researchReadLimit(com.androidharness.app.data.SearchDepth.MEGA_RESEARCH))
         assertEquals(10, researchReadLimit(com.androidharness.app.data.SearchDepth.DEEP))
         assertTrue(researchReadLimit(com.androidharness.app.data.SearchDepth.AUTO) == null)
     }

@@ -14,7 +14,8 @@ internal fun searchBatchCount(depth: SearchDepth?, rawCount: Int?, remaining: In
         SearchDepth.INSTANT -> (rawCount ?: 5).coerceAtMost(5)
         SearchDepth.DEEP,
         SearchDepth.DEEP_RESEARCH,
-        SearchDepth.MAX_RESEARCH -> (rawCount ?: 20).coerceAtLeast(20)
+        SearchDepth.MAX_RESEARCH,
+        SearchDepth.MEGA_RESEARCH -> (rawCount ?: 20).coerceAtLeast(20)
         else -> rawCount ?: 8
     }
     return requested.coerceIn(1, maxPerCall).coerceAtMost(remaining)
@@ -24,7 +25,8 @@ internal fun searchBatchCount(depth: SearchDepth?, rawCount: Int?, remaining: In
 internal fun researchReadLimit(depth: SearchDepth?): Int? = when (depth) {
     SearchDepth.DEEP -> 10
     SearchDepth.DEEP_RESEARCH -> 25
-    SearchDepth.MAX_RESEARCH -> 40
+    SearchDepth.MAX_RESEARCH -> 100
+    SearchDepth.MEGA_RESEARCH -> 1000
     else -> null
 }
 
@@ -32,7 +34,8 @@ internal fun researchReadLimit(depth: SearchDepth?): Int? = when (depth) {
 internal fun researchReadMinimum(depth: SearchDepth?): Int = when (depth) {
     SearchDepth.DEEP -> 2
     SearchDepth.DEEP_RESEARCH -> 5
-    SearchDepth.MAX_RESEARCH -> 8
+    SearchDepth.MAX_RESEARCH -> 100
+    SearchDepth.MEGA_RESEARCH -> 1000
     else -> 0
 }
 

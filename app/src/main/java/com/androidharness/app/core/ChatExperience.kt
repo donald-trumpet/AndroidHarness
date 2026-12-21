@@ -97,6 +97,8 @@ In Chat, the presentation choice above means the clearest layout for a phone rea
                 "The user chose Deep research: plan queries across different angles, keep searching until the 50-source budget is used or further searches return no new sources, and read the strongest pages with web_fetch before answering. Do not stop early just because the first results look sufficient, and do not answer from snippets alone."
             com.androidharness.app.data.SearchDepth.MAX_RESEARCH ->
                 "The user chose Max research: research exhaustively across queries and angles, keep searching until the 100-source budget is used or further searches return no new sources, and read the strongest pages with web_fetch before answering. Do not stop early just because the first results look sufficient, and do not answer from snippets alone."
+            com.androidharness.app.data.SearchDepth.MEGA_RESEARCH ->
+                "The user chose Mega research: research exhaustively across queries and angles, keep searching until the 1000-source budget is used or further searches return no new sources, and read at least 1000 pages with web_fetch before answering. Follow links inside the pages you read to dig deeper, and do not stop early just because the first results look sufficient. Do not answer from snippets alone."
         }
         val reading = " web_search reads the top result pages at the same time and returns their passages that best match the query; " +
             "those pages count as read. Answer from the passages when they cover the question, and do not fetch a page it already read. " +

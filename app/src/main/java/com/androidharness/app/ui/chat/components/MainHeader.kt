@@ -607,6 +607,7 @@ private fun searchDepthShort(depth: com.androidharness.app.data.SearchDepth): In
     com.androidharness.app.data.SearchDepth.AUTO -> R.string.ui_search_depth_auto_short
     com.androidharness.app.data.SearchDepth.DEEP_RESEARCH -> R.string.ui_search_depth_research_short
     com.androidharness.app.data.SearchDepth.MAX_RESEARCH -> R.string.ui_search_depth_max_short
+    com.androidharness.app.data.SearchDepth.MEGA_RESEARCH -> R.string.ui_search_depth_mega_short
 }
 
 private fun searchDepthLabel(depth: com.androidharness.app.data.SearchDepth): Int = when (depth) {
@@ -616,6 +617,7 @@ private fun searchDepthLabel(depth: com.androidharness.app.data.SearchDepth): In
     com.androidharness.app.data.SearchDepth.AUTO -> R.string.ui_search_depth_auto
     com.androidharness.app.data.SearchDepth.DEEP_RESEARCH -> R.string.ui_search_depth_research
     com.androidharness.app.data.SearchDepth.MAX_RESEARCH -> R.string.ui_search_depth_max
+    com.androidharness.app.data.SearchDepth.MEGA_RESEARCH -> R.string.ui_search_depth_mega
 }
 
 private fun searchDepthHint(depth: com.androidharness.app.data.SearchDepth): Int = when (depth) {
@@ -625,6 +627,7 @@ private fun searchDepthHint(depth: com.androidharness.app.data.SearchDepth): Int
     com.androidharness.app.data.SearchDepth.AUTO -> R.string.ui_search_depth_auto_hint
     com.androidharness.app.data.SearchDepth.DEEP_RESEARCH -> R.string.ui_search_depth_research_hint
     com.androidharness.app.data.SearchDepth.MAX_RESEARCH -> R.string.ui_search_depth_max_hint
+    com.androidharness.app.data.SearchDepth.MEGA_RESEARCH -> R.string.ui_search_depth_mega_hint
 }
 
 @Composable

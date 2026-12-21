@@ -18,6 +18,7 @@ class SearchDepthTest {
         assertEquals(20, SearchDepth.DEEP.maxSources)
         assertEquals(50, SearchDepth.DEEP_RESEARCH.maxSources)
         assertEquals(100, SearchDepth.MAX_RESEARCH.maxSources)
+        assertEquals(1000, SearchDepth.MEGA_RESEARCH.maxSources)
     }
 
     @Test fun storedNamesRoundTrip() {

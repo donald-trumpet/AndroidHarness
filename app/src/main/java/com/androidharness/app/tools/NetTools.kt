@@ -212,6 +212,7 @@ class WebSearchTool(
             com.androidharness.app.data.SearchDepth.DEEP,
             com.androidharness.app.data.SearchDepth.DEEP_RESEARCH,
             com.androidharness.app.data.SearchDepth.MAX_RESEARCH,
+            com.androidharness.app.data.SearchDepth.MEGA_RESEARCH,
         )
         val readCount = (args["read"]?.jsonPrimitive?.content?.toIntOrNull()
             ?: if (depth != null && pageReader != null) READ_DEFAULT else 0).coerceIn(0, READ_MAX)
@@ -365,7 +366,8 @@ class WebSearchTool(
                 if (pageReader != null) ". Pages read below count; use web_fetch for other strong results before answering."
                 else ". Read the strongest pages with web_fetch before answering."
             com.androidharness.app.data.SearchDepth.DEEP_RESEARCH,
-            com.androidharness.app.data.SearchDepth.MAX_RESEARCH ->
+            com.androidharness.app.data.SearchDepth.MAX_RESEARCH,
+            com.androidharness.app.data.SearchDepth.MEGA_RESEARCH ->
                 ". Keep searching different angles and read the strongest pages with web_fetch until the budget is used."
             else -> ""
         }

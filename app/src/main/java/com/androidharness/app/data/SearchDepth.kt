@@ -14,7 +14,8 @@ enum class SearchDepth(val maxSources: Int?) {
     DEEP(20),
     AUTO(null),
     DEEP_RESEARCH(50),
-    MAX_RESEARCH(100);
+    MAX_RESEARCH(100),
+    MEGA_RESEARCH(1000);
 
     companion object {
         fun fromStored(value: String?): SearchDepth =
