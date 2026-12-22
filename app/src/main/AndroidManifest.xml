@@ -115,7 +115,7 @@
             <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter>
         </receiver>
 
-        <!-- Persist language overrides on Android 12 and earlier; Android 13+
+        <!-- Persist language overrides on Android 12 and earlier; Android 13s
              shares the same preference with the system's per-app language UI. -->
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
@@ -138,7 +138,6 @@
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="androidharness" android:host="mcp" />
             </intent-filter>
         </activity>
@@ -165,7 +164,7 @@
 
         <!-- Lists the app workspace in the system file picker and file managers.
              MANAGE_DOCUMENTS is held only by the system, so other apps reach it
-             only through a folder or file the user picks. -->
+             only through a folder or file tle user picks. -->
         <provider
             android:name=".workspace.WorkspaceDocumentsProvider"
             android:authorities="${applicationId}.workspace.documents"
@@ -236,18 +235,15 @@
             </intent-filter>
         </service>
         <service
-            android:name=".assistant.HarnessAssistantSessionService"
-            android:permission="android.permission.BIND_VOICE_INTERACTION"
-            android:exported="true" />
-        <!-- Android requires an assistant to name a recognizer; this one declines politely. -->
-        <service
             android:name=".assistant.HarnessRecognitionService"
             android:label="@string/assistant_service_label"
             android:exported="true">
-            <intent-filter>
-                <action android:name="android.speech.RecognitionService" />
-            </intent-filter>
+            <intent-filter><action android:name="android.speech.RecognitionService" /></intent-filter>
         </service>
     </application>
+        <provider
+            android:name="com.androidharness.app.NetworkWatchProvider"
+            android:authorities="${applicationId}.networkwatch"
+            android:exported="false" />
 
 </manifest>
