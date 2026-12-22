@@ -13,26 +13,31 @@
   MODIFIED: MessageComposer.kt (Enter key fallback)
 Reductions applied.
 === ERROR LINES ===
-=== BUILD EXIT CODE: 1 ===
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+w: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/data/audio/EdgeVersionProvider.kt:31:65 Java type mismatch: inferred type is 'String?', but 'String' was expected.
+w: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/data/audio/EdgeVoiceCatalog.kt:54:65 Java type mismatch: inferred type is 'String?', but 'String' was expected.
+w: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/plugins/PluginFormats.kt:210:61 Java type mismatch: inferred type is 'File?', but 'File' was expected.
+> Task :app:reportReleaseComposeMappingErrors
+=== BUILD EXIT CODE: 0 ===
 === LAST 20 LINES ===
-	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
-	at org.gradle.launcher.daemon.server.exec.LogAndCheckHealth.execute(LogAndCheckHealth.java:53)
-	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
-	at org.gradle.launcher.daemon.server.exec.ApplyClientEnvironmentVariables.doBuild(ApplyClientEnvironmentVariables.java:80)
-	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
-	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
-	at org.gradle.launcher.daemon.server.exec.LogToClient.doBuild(LogToClient.java:63)
-	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
-	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
-	at org.gradle.launcher.daemon.server.exec.EstablishBuildEnvironment.doBuild(EstablishBuildEnvironment.java:74)
-	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
-	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
-	at org.gradle.launcher.daemon.server.exec.StartBuildOrRespondWithBusy$1.run(StartBuildOrRespondWithBusy.java:52)
-	at org.gradle.launcher.daemon.server.DaemonStateCoordinator.lambda$runCommand$0(DaemonStateCoordinator.java:321)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:produceReleaseComposeMapping
+> Task :app:reportReleaseComposeMappingErrors
+> Task :app:minifyReleaseWithR8
+> Task :app:convertShrunkResourcesToBinaryRelease
+> Task :app:optimizeReleaseResources
+> Task :app:mergeReleaseComposeMapping
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:assembleRelease
+> Task :app:createReleaseApkListingFileRedirect
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797950329016.json
 
+[Incubating] Problems report is available at: file:///home/runner/work/AndroidHarness/AndroidHarness/build/reports/problems/problems-report.html
 
-BUILD FAILED in 19s
+BUILD SUCCESSFUL in 11m 33s
+56 actionable tasks: 56 executed
 Configuration cache entry stored.
-NO APK FOUND
+APK: /home/runner/work/AndroidHarness/AndroidHarness/app/build/outputs/apk/release/app-release.apk (13513478 bytes, 12.89 MiB)
