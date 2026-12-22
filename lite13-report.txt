@@ -14,30 +14,30 @@
 Reductions applied.
 === ERROR LINES ===
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
-w: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/data/audio/EdgeVersionProvider.kt:31:65 Java type mismatch: inferred type is 'String?', but 'String' was expected.
-w: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/data/audio/EdgeVoiceCatalog.kt:54:65 Java type mismatch: inferred type is 'String?', but 'String' was expected.
-w: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/plugins/PluginFormats.kt:210:61 Java type mismatch: inferred type is 'File?', but 'File' was expected.
-> Task :app:reportReleaseComposeMappingErrors
-=== BUILD EXIT CODE: 0 ===
+     ERROR: /home/runner/work/AndroidHarness/AndroidHarness/app/build/intermediates/packaged_manifests/release/processReleaseManifestForPackage/AndroidManifest.xml:114: AAPT: error: unexpected element <provider> found in <manifest>.
+ERROR: /home/runner/work/AndroidHarness/AndroidHarness/app/build/intermediates/packaged_manifests/release/processReleaseManifestForPackage/AndroidManifest.xml:114: AAPT: error: unexpected element <provider> found in <manifest>.
+	at com.android.build.gradle.internal.res.Aapt2ErrorUtils.rewriteException(Aapt2ErrorUtils.kt:221)
+	at com.android.build.gradle.internal.res.Aapt2ErrorUtils.rewriteLinkException(Aapt2ErrorUtils.kt:120)
+=== BUILD EXIT CODE: 1 ===
 === LAST 20 LINES ===
-> Task :app:compileReleaseJavaWithJavac
-> Task :app:mergeReleaseGeneratedProguardFiles
-> Task :app:expandReleaseArtProfileWildcards
-> Task :app:produceReleaseComposeMapping
-> Task :app:reportReleaseComposeMappingErrors
-> Task :app:minifyReleaseWithR8
-> Task :app:convertShrunkResourcesToBinaryRelease
-> Task :app:optimizeReleaseResources
-> Task :app:mergeReleaseComposeMapping
-> Task :app:compileReleaseArtProfile
-> Task :app:packageRelease
-> Task :app:assembleRelease
-> Task :app:createReleaseApkListingFileRedirect
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797937556825.json
+	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$1(DefaultWorkerExecutor.java:169)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:191)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$600(DefaultConditionalExecutionQueue.java:112)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:168)
+	at org.gradle.internal.Factories$1.create(Factories.java:30)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:302)
+	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:300)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:296)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:288)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:131)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:137)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:163)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:125)
+	... 2 more
 
-[Incubating] Problems report is available at: file:///home/runner/work/AndroidHarness/AndroidHarness/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 8m 30s
-56 actionable tasks: 56 executed
+BUILD FAILED in 1m 52s
+29 actionable tasks: 29 executed
 Configuration cache entry stored.
-APK: /home/runner/work/AndroidHarness/AndroidHarness/app/build/outputs/apk/release/app-release.apk (13513470 bytes, 12.89 MiB)
+NO APK FOUND
