@@ -70,9 +70,7 @@
     <!-- Terminal/storage: let the app use real filesystem paths across shared
          storage ("All files access"), which the shell and file tools need on
          Android 11+. Grant it from Settings → Storage access. -->
-    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
-    <uses-permission
-        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="29" />
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
@@ -115,7 +113,7 @@
             <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter>
         </receiver>
 
-        <!-- Persist language overrides on Android 12 and earlier; Android 13s
+        <!-- Persist language overrides on Android 12 and earlier; Android 13+
              shares the same preference with the system's per-app language UI. -->
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
@@ -138,6 +136,7 @@
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="androidharness" android:host="mcp" />
             </intent-filter>
         </activity>
@@ -164,7 +163,7 @@
 
         <!-- Lists the app workspace in the system file picker and file managers.
              MANAGE_DOCUMENTS is held only by the system, so other apps reach it
-             only through a folder or file tle user picks. -->
+             only through a folder or file the user picks. -->
         <provider
             android:name=".workspace.WorkspaceDocumentsProvider"
             android:authorities="${applicationId}.workspace.documents"
@@ -186,6 +185,14 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
+        <!-- Detects airplane mode / network loss and returns, so a running or
+             queued agent run can pause, notify the user, and auto-resume on
+             connectivity restore without the app being opened. -->
+        <provider
+            android:name="com.androidharness.app.NetworkWatchProvider"
+            android:authorities="${applicationId}.networkwatch"
+            android:exported="false" />
 
         <service
             android:name=".AgentService"
@@ -231,9 +238,8 @@
             android:exported="true">
             <meta-data android:name="android.voice_interaction" android:resource="@xml/harness_assistant" />
             <intent-filter>
-                <action android:name="android.service.voice.VoiceInteractionService" />
-            </intent-filter>
-        </service>
+                <action android:name="android.service.voice.VoiceInteractionService" /></intent-filter>
+            </service>
         <service
             android:name=".assistant.HarnessRecognitionService"
             android:label="@string/assistant_service_label"
@@ -241,9 +247,5 @@
             <intent-filter><action android:name="android.speech.RecognitionService" /></intent-filter>
         </service>
     </application>
-        <provider
-            android:name="com.androidharness.app.NetworkWatchProvider"
-            android:authorities="${applicationId}.networkwatch"
-            android:exported="false" />
 
 </manifest>
