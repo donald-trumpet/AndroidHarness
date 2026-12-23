@@ -198,7 +198,7 @@ internal fun MainHeader(
                         Icon(painterResource(R.drawable.ic_github), contentDescription = uiContext.getString(R.string.ui_open_github),
                             modifier = Modifier.size(18.dp))
                     }
-                    if (conversation.isChat) {
+                    if (!conversation.isChat) {
                         if (glass) Spacer(Modifier.width(4.dp))
                         SearchDepthControl(searchDepth, onSetSearchDepth)
                         Spacer(Modifier.width(2.dp))
@@ -445,7 +445,7 @@ private fun DesktopConversationHeader(
             if (!chatOnly && showPreviewShortcut) ExpressiveIconButton(glassChrome = true, onClick = onPreview, modifier = Modifier.size(36.dp)) {
                 Icon(Icons.Outlined.Language, uiContext.getString(R.string.ui_open_web_browser), Modifier.size(18.dp))
             }
-            if (chatOnly) {
+            if (!chatOnly) {
                 Spacer(Modifier.width(6.dp))
                 SearchDepthControl(searchDepth, onSetSearchDepth)
             }
