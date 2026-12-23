@@ -259,7 +259,7 @@ class PluginManager(
                     progress(PluginProgress("Reading folder"))
                     PluginArchives.copyFolder(ConfigDocumentFs(context, Uri.parse(origin.target)).resolve("."), files)
                 }
-                "builtin" -> withContext(Dispatchers.IO) { files.mkdirs(); PluginStarters.materialize(origin.target, files); emptyList() }
+                "builtin" -> withContext(Dispatchers.IO) { files.mkdirs(); PluginStarters.materialize(context, origin.target, files); emptyList() }
                 "mcp" -> withContext(Dispatchers.IO) { files.mkdirs(); materializeMcp(origin, files); emptyList() }
                 "installer" -> {
                     val env = runtime() ?: error("Installer commands need the Linux environment, which is not available.")
@@ -354,6 +354,8 @@ object PluginStarters {
     val listings = listOf(
         PluginListing("review-workflow", "A code-review skill and instructions for reporting verified findings.", "1.0.0", PluginOrigin("builtin", "review-workflow"), "AndroidHarness", true, kind = "skill", source = "Built in"),
         PluginListing("test-workflow", "A regression-testing skill and instructions for checking changes.", "1.0.0", PluginOrigin("builtin", "test-workflow"), "AndroidHarness", true, kind = "skill", source = "Built in"),
+        PluginListing("streamtube", "Extract YouTube streams with yt-dlp and play them in an HTML5 player.", "1.0.0", PluginOrigin("builtin", "streamtube"), "AndroidHarness", true, kind = "plugin", source = "Built in"),
+        PluginListing("iceraven-visibility", "Disable the Page Visibility API so background video keeps playing.", "1.0.0", PluginOrigin("builtin", "iceraven-visibility"), "AndroidHarness", true, kind = "plugin", source = "Built in"),
     )
     fun materialize(id: String, folder: File) {
         val entry = listings.firstOrNull { it.origin.target == id } ?: error("Unknown starter pack.")
@@ -369,5 +371,29 @@ object PluginStarters {
             put("name", entry.name); put("version", entry.version); put("description", entry.description)
             put("instructions", buildJsonArray { add("instructions.md") }); put("skills", buildJsonArray { add("skills") })
         }.toString())
+    }
+
+    /** Materializes a bundled plugin by copying its files from the APK assets. */
+    fun materialize(context: Context, id: String, folder: File) {
+        require(listings.any { it.origin.target == id }) { "Unknown bundled plugin: $id" }
+        val root = File(folder, id)
+        copyAssetTree(context, "plugins/$id", root)
+        if (!root.resolve("plugin.json").exists()) {
+            val listing = listings.first { it.origin.target == id }
+            root.resolve("plugin.json").writeText(buildJsonObject {
+                put("name", listing.name); put("version", listing.version); put("description", listing.description)
+                put("format", "AndroidHarness")
+            }.toString())
+        }
+    }
+
+    private fun copyAssetTree(context: Context, path: String, target: File) {
+        val children = context.assets.list(path).orEmpty()
+        if (children.isEmpty()) {
+            context.assets.open(path).use { input -> target.outputStream().use { input.copyTo(it) } }
+            return
+        }
+        target.mkdirs()
+        children.forEach { copyAssetTree(context, "$path/$it", target.resolve(it)) }
     }
 }

@@ -1,0 +1,12 @@
+{
+  "name": "streamtube",
+  "version": "1.0.0",
+  "description": "YouTube stream extraction and HTML5 playback inside AndroidHarness",
+  "author": "AndroidHarness",
+  "entry": "main.py",
+  "format": "AndroidHarness",
+  "needsRuntime": true,
+  "runtimes": ["python3"],
+  "notes": "Run main.py with a YouTube URL to write a player.html, or start server.py and open http://localhost:8080 in the in-app browser. Requires python3 and yt-dlp; the plugin installs python3 when the Linux environment is available.",
+  "instructions": ["Extracts the best mobile stream URL with yt-dlp (480p cap).", "Writes player.html next to the plugin or serves it on port 8080.", "Falls back to audio-only when video is unavailable."]
+}

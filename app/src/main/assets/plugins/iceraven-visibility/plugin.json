@@ -1,0 +1,12 @@
+{
+  "name": "iceraven-visibility",
+  "version": "1.0.0",
+  "description": "Disable the Page Visibility API so YouTube keeps playing in the background",
+  "author": "AndroidHarness",
+  "entry": "visibility-fix.js",
+  "format": "AndroidHarness",
+  "needsRuntime": false,
+  "runtimes": [],
+  "notes": "Injected as a WebView content script at document_start on every page. YouTube's server-side check still limits this, so use the yt-dlp web player (streamtube) for reliable background audio.",
+  "instructions": ["Spoofs document.hidden and visibilityState to visible.", "Blocks visibilitychange and blur events so playback is not paused.", "Works best on pages loaded in the in-app browser."]
+}
