@@ -33,11 +33,11 @@ w: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/
 > Task :app:packageRelease
 > Task :app:assembleRelease
 > Task :app:createReleaseApkListingFileRedirect
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798029706936.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798030939077.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/AndroidHarness/AndroidHarness/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 8m 41s
+BUILD SUCCESSFUL in 7m 36s
 56 actionable tasks: 56 executed
 Configuration cache entry stored.
 APK: /home/runner/work/AndroidHarness/AndroidHarness/app/build/outputs/apk/release/app-release.apk (13510306 bytes, 12.88 MiB)
