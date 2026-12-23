@@ -473,11 +473,11 @@ fun AppNav(container: AppContainer) {
             currentSessionId?.let(container.sessions::fileChangesFor) ?: kotlinx.coroutines.flow.flowOf(emptyList())
         }.collectAsStateWithLifecycle(initialValue = emptyList())
         ProjectNavigationSidebar(
-            projects = allWorkspaces, sessions = remember(sessions, sessionKinds, ConversationKind.CODE) { sessions.filter { sessionKinds[it.id] == ConversationKind.CODE } }, selectedSession = currentSessionId, selectedProject = currentEntry?.arguments?.getString("workProjectId"),
+            projects = allWorkspaces, sessions = remember(sessions, sessionKinds) { sessions.filter { sessionKinds[it.id] == com.androidharness.app.data.ConversationKind.CODE } }, selectedSession = currentSessionId, selectedProject = currentEntry?.arguments?.getString("workProjectId"),
             workProjects = workProjects,
             onCreateProject = { selectedChatIds = emptyList(); scope.launch { drawerState.close() }; creatingProject = true },
             pinned = settings.pinnedSessions.toSet(), archived = settings.archivedSessions.toSet(), query = searchQuery,
-            onQueryChange = { searchQuery = it }, messageHits = remember(messageHits, sessionKinds, ConversationKind.CODE) { messageHits.filter { hit -> sessionKinds[hit.sessionId] == ConversationKind.CODE } }, fuzzy = fuzzySearch, onFuzzyChange = { fuzzySearch = !fuzzySearch },
+            onQueryChange = { searchQuery = it }, messageHits = remember(messageHits, sessionKinds) { messageHits.filter { hit -> sessionKinds[hit.sessionId] == com.androidharness.app.data.ConversationKind.CODE } }, fuzzy = fuzzySearch, onFuzzyChange = { fuzzySearch = !fuzzySearch },
             activity = { session ->
                 if (session.id in runningSessionIds) {
                     val live by remember(session.id) { container.runManager.live(session.id) }.collectAsStateWithLifecycle()
