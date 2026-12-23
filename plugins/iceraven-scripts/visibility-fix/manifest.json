@@ -1,0 +1,12 @@
+{
+  "name": "Visibility Fix",
+  "version": "1.0",
+  "description": "Disables Page Visibility API to enable background YouTube playback",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["visibility-fix.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

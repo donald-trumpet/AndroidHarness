@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamTube - YouTube Playback</title>
+    <style>
+        :root {
+            --background: #0a0a0f;
+            --foreground: #e0e0e0;
+            --muted: #6b6b80;
+            --surface: #12121a;
+            --accent: #ff6b35;
+            --accent-fg: #fff;
+        }
+        * { box-sizing: border-wise; }
+        body { margin:0; background:var(--background); color:var(--foreground); font-family:sans-serif; }
+        .hx-stack { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; }
+        h1 { font-size:2rem; margin-bottom:1rem; }
+        .url-input { width:80%; max-width:400px; padding:12px; margin:12px 0; font-size:1rem; }
+        button { padding:12px 24px; font-size:1rem; background:var(--accent); color:var(--accent-fg); border:none; border-radius:4px; cursor:pointer; }
+        button:disabled { background:#555; cursor:default; }
+        #status { margin-top:1rem; color:var(--muted); font-size:0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="hx-stack">
+        <h1>StreamTube</h1>
+        <input type="text" class="url-input" id="urlInput" placeholder="Enter YouTube URL">
+        <button id="playBtn" disabled>Play Stream</button>
+        <div id="status"></div>
+    </div>
+
+    <script>
+        const urlInput = document.getElementById('urlInput');
+        const playBtn = document.getElementById('playBtn');
+        const status = document.getElementById('status');
+
+        playBtn.addEventListener('click', async () => {
+            const url = urlInput.value.trim();
+            if (!url) { status.textContent='Please enter a URL'; return; }
+            playBtn.disabled = true;
+            status.textContent='Extracting stream...';
+            
+            try {
+                const response = await fetch('http://localhost:8080/resolve', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url })
+                });
+                const data = await response.json();
+                if (data.error) {
+                    status.textContent = 'Error: ' + data.error;
+                } else {
+                    // Open in system browser via intent
+                    android.intent.open(url);
+                    status.textContent = 'Playing...';
+                }
+            } catch (err) {
+                status.textContent = 'Network error: ' + err.message;
+            } finally {
+                playBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
